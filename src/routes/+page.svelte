@@ -1,19 +1,30 @@
 <script>
-	import { Define, Store } from '#lib';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
 
-	const name = Define('SvelteKit');
-	const state = Store({ count: 0 });
+	const stats = [
+		{ title: '用户总数', value: '128', desc: '较上周 +12%' },
+		{ title: '今日活跃', value: '42', desc: '在线状态良好' },
+		{ title: '系统状态', value: '正常', desc: '所有服务运行中' }
+	];
 </script>
 
-<p>Name: {name.get()}</p>
-<!-- Svelte 5 支持直接绑定 get/set 函数 -->
-<input bind:value={name.get, name.set} />
+<div class="space-y-6">
+	<div>
+		<h1 class="text-2xl font-semibold">首页</h1>
+		<p class="mt-1 text-sm text-muted-foreground">欢迎来到后台管理系统。</p>
+	</div>
 
-<Button onclick={() => state.get().count++}>
-	Count: {state.get().count}
-</Button>
-
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
-<Button>Click me</Button>
+	<div class="grid gap-4 sm:grid-cols-3">
+		{#each stats as item (item.title)}
+			<Card.Root>
+				<Card.Header>
+					<Card.Description>{item.title}</Card.Description>
+					<Card.Title class="text-2xl">{item.value}</Card.Title>
+				</Card.Header>
+				<Card.Content>
+					<p class="text-xs text-muted-foreground">{item.desc}</p>
+				</Card.Content>
+			</Card.Root>
+		{/each}
+	</div>
+</div>
