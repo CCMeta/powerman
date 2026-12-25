@@ -4,6 +4,18 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			(() => {
+				const color = localStorage.getItem('powerman-theme-color') || 'blue';
+				const savedDark = localStorage.getItem('powerman-theme-dark');
+				const dark =
+					savedDark !== null
+						? savedDark === 'true'
+						: window.matchMedia('(prefers-color-scheme: dark)').matches;
+				document.documentElement.dataset.theme = color;
+				document.documentElement.classList.toggle('dark', dark);
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
